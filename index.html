@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM Завдання</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      section {
+        margin-bottom: 40px;
+      }
+      #gallery {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+      }
+      #gallery li img {
+        display: block;
+        width: 200px;
+        height: auto;
+        border-radius: 8px;
+      }
+      #counter button {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin: 0 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Завдання 1 -->
+    <section>
+      <h2>Завдання 1: Категорії</h2>
+      <ul id="categories">
+        <li class="item">
+          <h2>Тварини</h2>
+          <ul>
+            <li>Кіт</li>
+            <li>Хом'як</li>
+            <li>Кінь</li>
+            <li>Папуга</li>
+          </ul>
+        </li>
+        <li class="item">
+          <h2>Продукти</h2>
+          <ul>
+            <li>Хліб</li>
+            <li>Петрушка</li>
+            <li>Сир</li>
+          </ul>
+        </li>
+        <li class="item">
+          <h2>Технології</h2>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Node</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Завдання 2 -->
+    <section>
+      <h2>Завдання 2: Інгредієнти</h2>
+      <ul id="ingredients"></ul>
+    </section>
+
+    <!-- Завдання 3 -->
+    <section>
+      <h2>Завдання 3: Галерея</h2>
+      <ul id="gallery"></ul>
+    </section>
+
+    <!-- Завдання 4 -->
+    <section>
+      <h2>Завдання 4: Лічильник</h2>
+      <div id="counter">
+        <button type="button" data-action="decrement">-1</button>
+        <span id="value">0</span>
+        <button type="button" data-action="increment">+1</button>
+      </div>
+    </section>
+
+    <script>
+      // ===== Завдання 1 =====
+      const categories = document.querySelectorAll("#categories .item");
+      console.log(`У списку ${categories.length} категорії.`);
+      categories.forEach((item) => {
+        const title = item.querySelector("h2").textContent;
+        const itemsCount = item.querySelectorAll("ul li").length;
+        console.log(`Категорія: ${title}`);
+        console.log(`Кількість елементів: ${itemsCount}`);
+      });
+
+      // ===== Завдання 2 =====
+      const ingredients = [
+        "Картопля",
+        "Гриби",
+        "Часник",
+        "Помідори",
+        "Зелень",
+        "Приправи",
+      ];
+      const ingredientsList = document.getElementById("ingredients");
+      const ingredientElements = ingredients.map((ing) => {
+        const li = document.createElement("li");
+        li.textContent = ing;
+        return li;
+      });
+      ingredientsList.append(...ingredientElements);
+
+      // ===== Завдання 3 =====
+      const images = [
+        {
+          url: "https://images.pexels.com/photos/140134/pexels-photo-140134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+          alt: "White and Black Long Fur Cat",
+        },
+        {
+          url: "https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+          alt: "Orange and White Koi Fish Near Yellow Koi Fish",
+        },
+        {
+          url: "https://images.pexels.com/photos/219943/pexels-photo-219943.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+          alt: "Group of Horses Running",
+        },
+      ];
+
+      const gallery = document.getElementById("gallery");
+      const galleryMarkup = images
+        .map((img) => `<li><img src="${img.url}" alt="${img.alt}"></li>`)
+        .join("");
+      gallery.insertAdjacentHTML("afterbegin", galleryMarkup);
+
+      // ===== Завдання 4 =====
+      let counterValue = 0;
+      const valueEl = document.getElementById("value");
+      const decrementBtn = document.querySelector(
+        '#counter button[data-action="decrement"]'
+      );
+      const incrementBtn = document.querySelector(
+        '#counter button[data-action="increment"]'
+      );
+
+      const increment = () => {
+        counterValue += 1;
+        valueEl.textContent = counterValue;
+      };
+      const decrement = () => {
+        counterValue -= 1;
+        valueEl.textContent = counterValue;
+      };
+
+      incrementBtn.addEventListener("click", increment);
+      decrementBtn.addEventListener("click", decrement);
+    </script>
+  </body>
+</html>
